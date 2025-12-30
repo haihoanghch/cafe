@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Báo cáo ngày</title>
+<style>
+body { font-family: Arial; padding: 10px; }
+table { width: 100%; border-collapse: collapse; }
+td, th { border: 1px solid #ccc; padding: 6px; }
+</style>
+</head>
+<body>
+
+<h3>📊 Báo cáo ngày</h3>
+
+<table>
+<tr>
+  <th>Số bill</th>
+  <th>Doanh thu</th>
+</tr>
+<tr>
+  <td id="count"></td>
+  <td id="revenue"></td>
+</tr>
+</table>
+
+<script>
+const bills = JSON.parse(localStorage.getItem('bills') || '[]');
+let total = 0;
+bills.forEach(b => total += b.total);
+
+document.getElementById('count').innerText = bills.length;
+document.getElementById('revenue').innerText = total.toLocaleString();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>POS Cafe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+.container {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  height: 100vh;
+}
+.menu {
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.menu button {
+  font-size: 18px;
+  padding: 20px;
+}
+.bill {
+  border-left: 2px solid #ddd;
+  padding: 10px;
+}
+.bill h3 {
+  margin-top: 0;
+}
+.bill-item {
+  display: flex;
+  justify-content: space-between;
+}
+.total {
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+.actions button {
+  width: 100%;
+  padding: 15px;
+  font-size: 18px;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="menu">
+    <button onclick="addItem('Cà phê đen',20000)">Cà phê đen</button>
+    <button onclick="addItem('Cà phê sữa',25000)">Cà phê sữa</button>
+    <button onclick="addItem('Bạc xỉu',30000)">Bạc xỉu</button>
+    <button onclick="addItem('Trà đào',30000)">Trà đào</button>
+    <button onclick="addItem('Trà sữa',35000)">Trà sữa</button>
+  </div>
+
+  <div class="bill">
+    <h3>🧾 Hóa đơn</h3>
+    <div id="billItems"></div>
+    <div class="total" id="total"></div>
+
+    <div class="actions">
+      <button onclick="printBill()">🖨️ In bill</button>
+      <button onclick="clearBill()">❌ Hủy</button>
+      <button onclick="openReport()">📊 Báo cáo</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

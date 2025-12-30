@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bill</title>
+<style>
+@media print {
+  body {
+    width: 80mm;
+    margin: 0;
+    font-family: monospace;
+    font-size: 12px;
+  }
+}
+hr {
+  border-top: 1px dashed #000;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+}
+.center {
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="center">
+  <b>QUÁN CAFE ABC</b><br>
+  0123 456 789
+</div>
+
+<hr>
+
+<div id="items"></div>
+
+<hr>
+
+<div class="row">
+  <b>TỔNG</b>
+  <b id="sum"></b>
+</div>
+
+<hr>
+
+<div class="center" id="time"></div>
+<div class="center">Cảm ơn quý khách ❤️</div>
+
+<script>
+const bill = JSON.parse(localStorage.getItem('current_bill'));
+let sum = 0;
+const itemsDiv = document.getElementById('items');
+
+bill.items.forEach(i => {
+  sum += i.price * i.qty;
+  itemsDiv.innerHTML += `
+    <div class="row">
+      <span>${i.name} x${i.qty}</span>
+      <span>${(i.price*i.qty).toLocaleString()}</span>
+    </div>`;
+});
+
+document.getElementById('sum').innerText = sum.toLocaleString();
+document.getElementById('time').innerText =
+  new Date().toLocaleString();
+
+window.print();
+</script>
+
+</body>
+</html>
